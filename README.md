@@ -9,6 +9,7 @@ Timers are useful while work is happening, while manual logs are useful after th
 ## Features
 
 * Email and password authentication through Supabase Auth.
+* Public Privacy Policy and Terms of Service pages linked from authentication and the site footer.
 * Activity creation, renaming, and deletion.
 * A start, pause, resume, and stop timer that survives page reloads through user-scoped browser storage.
 * Retry support for timer sessions that fail to save, including reassignment when the original activity was deleted.
@@ -51,6 +52,7 @@ TimeMetrics uses a server-first Next.js architecture:
 * **History preservation:** deleting an activity sets the reference on existing time blocks to `NULL`; the time remains in history and analytics as `Unlabeled`.
 * **Timezone-safe reporting:** profiles default to UTC and are initialized from the browser timezone. PostgreSQL rejects unsupported stored timezone values, while the application defensively falls back to UTC and reports the condition if PostgreSQL and `Intl.DateTimeFormat` disagree. SQL RPCs convert local calendar boundaries to UTC and group sessions by their local start day.
 * **Comparison-period analytics:** seven- and 30-day ranges are compared with the immediately preceding equal-length range, including duration, active-day, session, average-session, and per-activity changes.
+* **Privacy-conscious telemetry:** shared Sentry configuration disables automatic collection of user details, cookies, request headers and bodies, URL query parameters, database query data, stack-frame variables, and GraphQL or generative AI payloads across browser, server, and edge contexts. Console breadcrumbs and Sentry Logs are also disabled.
 * **Database security and integrity tests:** transactional pgTAP tests exercise RLS ownership, anonymous denial, table and column grants, routine execution grants, future routine defaults, cross-tenant references, time-block CHECK and overlap constraints, profile-timezone integrity, deletion semantics, and timezone-aware reporting behavior across non-UTC and DST boundaries.
 
 ## Documentation
@@ -145,6 +147,8 @@ tests, and executable regression tests for environment configuration,
 preview mode, and local-only endpoint validation.
 
 The pgTAP suite tests the database as real `anon` and `authenticated` roles where appropriate. It verifies RLS, least-privilege table, column, and routine grants, ownership isolation, foreign-key tenancy, time-block duration, range, adjacency, and overlap invariants, profile-timezone integrity, activity deletion behavior, future routine default privileges, and timezone-aware reporting behavior. Calendar-function coverage includes Toronto local-day boundaries, non-UTC analytics bucketing, 23-hour spring-forward and 25-hour fall-back days, repeated-hour sessions, and cross-midnight attribution by `started_at`. Anonymous analytics execution is rejected at the function boundary rather than reaching the underlying tables. GitHub Actions runs linting, type checking, Vitest, a production build, and the database suite on pushes and pull requests to `main`.
+
+**Production checks (November 2026):** Lighthouse 13.5.0 desktop navigation audits across seven routes scored 100 in accessibility, best practices, and SEO, with performance scores of 89–100. The release verification passed all 179 Vitest tests across 15 files, ESLint, TypeScript, and the production build; GitHub Actions CI checks also passed and run on every pull request targeting `main`.
 
 ## Deployment
 
