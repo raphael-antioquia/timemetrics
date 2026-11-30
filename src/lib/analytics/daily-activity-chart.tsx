@@ -52,7 +52,10 @@ export function DailyActivityChart({
 
   return (
     <div className="space-y-4">
-      <div className="flex h-48 items-end gap-3">
+      <div
+        aria-hidden="true"
+        className="flex h-48 items-end gap-3"
+      >
         {days.map((day) => {
           const heightPercentage =
             maxSeconds === 0
@@ -141,6 +144,33 @@ export function DailyActivityChart({
           ))}
         </ul>
       )}
+
+      <ul
+        className="sr-only"
+        aria-label="Daily activity breakdown"
+      >
+        {days.map((day) => (
+          <li key={day.date}>
+            <time dateTime={day.date}>
+              {formatDayLabel(day.date)}
+            </time>
+            : {formatDuration(day.totalSeconds)} total.
+
+            {day.activities.length > 0 && (
+              <ul>
+                {day.activities.map((activity) => (
+                  <li
+                    key={activity.activityId ?? "unlabeled"}
+                  >
+                    {activity.activityName}:{" "}
+                    {formatDuration(activity.totalSeconds)}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
