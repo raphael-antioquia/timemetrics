@@ -24,7 +24,7 @@ export default async function SignUpPage({
   const { error, message } = await searchParams;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-4 py-8 sm:px-6">
+    <main className="flex flex-1 items-center justify-center bg-background px-4 py-8 sm:px-6">
       <div className="w-full max-w-md">
         <p className="text-muted-foreground mb-6 text-center text-sm font-medium uppercase tracking-wide">
           TimeMetrics
@@ -112,6 +112,34 @@ export default async function SignUpPage({
                 Sign up
               </Button>
             </form>
+
+            <p className="text-muted-foreground mt-4 text-center text-xs leading-relaxed">
+              By creating an account, you agree to our{" "}
+              <Link
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-foreground underline underline-offset-4 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                Terms of Service
+                <span className="sr-only">
+                  {" "}(opens in a new tab)
+                </span>
+              </Link>{" "}
+              and acknowledge our{" "}
+              <Link
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-foreground underline underline-offset-4 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                Privacy Policy
+                <span className="sr-only">
+                  {" "}(opens in a new tab)
+                </span>
+              </Link>
+              .
+            </p>
 
             <p className="text-muted-foreground mt-6 text-center text-sm">
               Already have an account?{" "}

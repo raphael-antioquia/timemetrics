@@ -23,7 +23,7 @@ export default async function SignInPage({
   const { error } = await searchParams;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-4 py-8 sm:px-6">
+    <main className="flex flex-1 items-center justify-center bg-background px-4 py-8 sm:px-6">
       <div className="w-full max-w-md">
         <p className="text-muted-foreground mb-6 text-center text-sm font-medium uppercase tracking-wide">
           TimeMetrics

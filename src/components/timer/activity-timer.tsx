@@ -555,13 +555,24 @@ export function ActivityTimer({
             activity to record this session under.
           </p>
 
+          <Label
+            id="timer-replacement-activity-label"
+            htmlFor="timer-replacement-activity"
+          >
+            Replacement activity
+          </Label>
+
           <Select
             items={activityOptions}
             value={replacementActivityId}
             onValueChange={setReplacementActivityId}
             disabled={!hasActivities || isSaving}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger
+              id="timer-replacement-activity"
+              aria-labelledby="timer-replacement-activity-label"
+              className="w-full"
+            >
               <SelectValue placeholder="Select an activity" />
             </SelectTrigger>
 

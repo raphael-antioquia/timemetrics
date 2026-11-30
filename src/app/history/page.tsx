@@ -64,7 +64,7 @@ export default async function HistoryPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <main className="flex-1 bg-background px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <header className="space-y-4">
           <Link

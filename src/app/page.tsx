@@ -103,7 +103,7 @@ export default async function HomePage() {
     ) ?? 0;
 
   return (
-    <main className="min-h-screen bg-background px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <main className="flex-1 bg-background px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {timezone === "UTC" && <TimezoneInitializer />}
       <div className="mx-auto max-w-5xl">
         <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
